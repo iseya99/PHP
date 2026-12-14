@@ -7,9 +7,9 @@
 <body>
 <?php
 
-    $dbh=new PDO('sqlite:phpkiso.db');
+    $dbh=new PDO('sqlite:kadai.db');
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $dbh->exec('CREATE TABLE IF NOT EXISTS anketo(id INTEGER PRIMARY KEY,nickname TEXT,email TEXT,goiken TEXT)');
+    $dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,nickname TEXT,email TEXT,goiken TEXT)');
     $sql='SELECT * FROM anketo';
     $stmt=$dbh->prepare($sql);
     $stmt->execute();

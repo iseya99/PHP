@@ -14,13 +14,7 @@
     $dbh = new PDO('sqlite:kadai.db');
     $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $dbh->exec('CREATE TABLE IF NOT EXISTS member(
-        id INTEGER PRIMARY KEY,
-        name TEXT,
-        pass TEXT,
-        email TEXT,
-        address TEXT
-    )');
+    $dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,name TEXT,pass TEXT,email TEXT,address TEXT)');
 
     $sql = 'INSERT INTO member(name,pass,email,address)
             VALUES(:name,:pass,:email,:address)';
