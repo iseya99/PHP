@@ -2,26 +2,47 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>ＰＨＰ基礎</title>
+<title>会員登録</title>
 </head>
 <body>
 <?php
-    $nickname=$_POST['nickname'];
-    $email=$_POST['email'];
-    $goiken=$_POST['goiken'];
+    $name = $_POST['id'];
+    $pass = $_POST['name'];
+    $email = $_POST['email'];
+    $address = $_POST['address'];
 
-    $nickname= htmlspecialchars($nickname);
-    $email= htmlspecialchars($email);
-    $goiken= htmlspecialchars($goiken);
+    $dbh = new PDO('sqlite:kadai.db');
+    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    print $nickname;
+    $dbh->exec('CREATE TABLE IF NOT EXISTS member(
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        pass TEXT,
+        email TEXT,
+        address TEXT
+    )');
+
+    $sql = 'INSERT INTO member(name,pass,email,address)
+            VALUES(:name,:pass,:email,:address)';
+
+    $stmt = $dbh->prepare($sql);
+    $stmt->execute([
+        ':name' => $name,
+        ':pass' => password_hash($pass, PASSWORD_DEFAULT),
+        ':email' => $email,
+        ':address' => $address
+    ]);
+
+    $dbh = null;
+
+    print htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
     print '様<br>';
-    print 'ご意見ありがとうございました<br>';
-    print '頂いたご意見『';
-    print $goiken;
-    print ']<br>';
-    print $email;
-    print 'にメールを送りましたのでご確認ください。';
+    print '会員登録が完了しました。<br>';
+    print 'メールアドレス：';
+    print htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+    print '<br>';
+    print '住所：';
+    print htmlspecialchars($address, ENT_QUOTES, 'UTF-8');
 ?>
 </body>
 </html>

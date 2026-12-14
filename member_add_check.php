@@ -1,67 +1,38 @@
-<!doctype html">
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ＰＨＰ基礎</title>
+<title>会員登録確認</title>
 </head>
 <body>
-  <?php
+<?php
+$name = htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8');
+$pass = $_POST['pass'] ?? '';
+$email = htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8');
+$address = htmlspecialchars($_POST['address'] ?? '', ENT_QUOTES, 'UTF-8');
 
-      $nickname=$_POST['nickname'];
-      $email=$_POST['email'];
-      $goiken=$_POST['goiken'];
+if ($name == '') {
+    print '会員名が入力されていません。<br>';
+}
 
-      $nickname= htmlspecialchars($nickname);
-      $email= htmlspecialchars($email);
-      $goiken= htmlspecialchars($goiken);
+if ($pass == '') {
+    print 'パスワードが入力されていません。<br>';
+}
 
-      if($nickname=='')
-      {
-          print 'ニックネームが入力されていません。<br>';
-      }
-      else
-      {
-          print 'ようこそ';
-          print $nickname;
-          print '様';
-          print '<br>';
-      }
-      if($email=='')
-      {
-          print 'メールアドレスが入力されていません。<br>';
-      }
-      else {
-          print 'メールアドレス:';
-          print $email;
-          print '<br>';
-      }
-      if($goiken=='')
-      {
-          print 'ご意見が入力されていません。<br>';
-      }
-      else
-      {
-          print 'ご意見[';
-          print $goiken;
-          print '] <br>';
-      }
-      if($nickname==''||$email==''||$goiken=='')
-      {
-          print'<form>';
-          print'<input type="button" onclick="history.back()" value="戻る">';
-          print'</form>';
-      }
-      else
-      {
-          print'<form method="post" action="thanks.php">';
-          print'<input name="kname" type="hidden" value="'.$nickname.'">';
-          print'<input name="email" type="hidden" value="'.$email.'">';
-          print'<input name="goiken" type="hidden" value="'.$goiken.'">';
-          print'<input type="button" onclick="history.back()" value="戻る">';
-          print'<input type="submit" value="OK">';
-          print'</form>';
-      }
-      ?>
+if ($email == '') {
+    print 'メールアドレスが入力されていません。<br>';
+}
 
+if ($address == '') {
+    print '住所が入力されていません。<br>';
+}
+
+if ($name != '' && $pass != '' && $email != '' && $address != '') {
+    print '会員名：'.$name.'<br>';
+    print 'メールアドレス：'.$email.'<br>';
+    print '住所：'.$address.'<br>';
+    print '入力内容を確認しました。<br>';
+}
+?>
 </body>
 </html>
