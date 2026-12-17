@@ -5,45 +5,37 @@
 <title>会員一覧表示</title>
 </head>
 <body>
+
+<h2>会員一覧表示</h2>
+
 <?php
+$dbh = new PDO('sqlite:kadai.db');
+$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $dbh=new PDO('sqlite:kadai.db');
-    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,nickname TEXT,email TEXT,goiken TEXT)');
-    $sql='SELECT * FROM anketo';
-    $stmt=$dbh->prepare($sql);
-    $stmt->execute();
-    while(1)
-    {
-        $rec=$stmt->fetch(PDO::FETCH_ASSOC);
-        if($rec==false)
-        {
-            break;
-        }
-print $rec['id'];
-print ' ';
-print $rec['nickname'];
-print ' ';
-print $rec['email'];
-print ' ';
-print $rec['goiken'];
-print '<br><br>';
+$sql = 'SELECT id,name,email,address FROM member';
+$stmt = $dbh->prepare($sql);
+$stmt->execute();
+
+while ($rec = $stmt->fetch(PDO::FETCH_ASSOC))
+{
+    print htmlspecialchars($rec['id']);
+    print ' ';
+
+    print htmlspecialchars($rec['name']);
+    print ' ';
+
+    print htmlspecialchars($rec['email']);
+    print ' ';
+
+    print htmlspecialchars($rec['address']);
+    print '<br><br>';
 }
-$dbh=null;
+
+$dbh = null;
 ?>
-';
-print $rec['nickname'];
-print '
-';
-print $rec['email'];
-print '
-';
-print $rec['goiken'];
-print '<br><br>';
-}
 
-<br/>
+<br>
 <a href="index.php">メニューに戻る</a>
-</body>
+
 </body>
 </html>

@@ -2,41 +2,40 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>会員登録</title>
+<title>会員一覧表示</title>
 </head>
 <body>
+
+<h2>会員一覧表示</h2>
+
 <?php
-    $name = $_POST['id'];
-    $pass = $_POST['name'];
-    $email = $_POST['email'];
-    $address = $_POST['address'];
+$dbh = new PDO('sqlite:kadai.db');
+$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $dbh = new PDO('sqlite:kadai.db');
-    $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$sql = 'SELECT id,name,email,address FROM member';
+$stmt = $dbh->prepare($sql);
+$stmt->execute();
 
-    $dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,name TEXT,pass TEXT,email TEXT,address TEXT)');
+while ($rec = $stmt->fetch(PDO::FETCH_ASSOC))
+{
+    print htmlspecialchars($rec['id']);
+    print ' ';
 
-    $sql = 'INSERT INTO member(name,pass,email,address)
-            VALUES(:name,:pass,:email,:address)';
+    print htmlspecialchars($rec['name']);
+    print ' ';
 
-    $stmt = $dbh->prepare($sql);
-    $stmt->execute([
-        ':name' => $name,
-        ':pass' => password_hash($pass, PASSWORD_DEFAULT),
-        ':email' => $email,
-        ':address' => $address
-    ]);
+    print htmlspecialchars($rec['email']);
+    print ' ';
 
-    $dbh = null;
+    print htmlspecialchars($rec['address']);
+    print '<br><br>';
+}
 
-    print htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
-    print '様<br>';
-    print '会員登録が完了しました。<br>';
-    print 'メールアドレス：';
-    print htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
-    print '<br>';
-    print '住所：';
-    print htmlspecialchars($address, ENT_QUOTES, 'UTF-8');
+$dbh = null;
 ?>
+
+<br>
+<a href="index.php">メニューに戻る</a>
+
 </body>
 </html>

@@ -44,6 +44,10 @@ print '<br><br>';
 
 <br/>
 <a href="index.php">メニューに戻る</a>
-</body>
+
+$sql='SELECT * FROM anketo';
+$stmt=$dbh->prepare($sql);
+$stmt->execute();
+
 </body>
 </html>
